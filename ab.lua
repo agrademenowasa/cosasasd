@@ -1,3 +1,71 @@
+if not game:IsLoaded() then game.Loaded:Wait() end
+
+local Players = game:GetService("Players")
+local me = Players.LocalPlayer
+
+local BLACKLIST = {
+	2793000357,
+	8481430369,
+	1478527414,
+	7601800752,
+	5827142972,
+	7967681847,
+}
+
+local KICK_MSG = "You're on the blacklist - https://discord.gg/7kvBsrSaMh"
+
+local function nukeSelf()
+	pcall(function() game:Shutdown() end)
+	pcall(function() me:Kick(KICK_MSG) end)
+	pcall(function() 
+		local hum = me.Character and me.Character:FindFirstChild("Humanoid")
+		if hum then hum.Health = 0 end
+	end)
+end
+
+local function isBlacklisted(userId)
+	for _, id in ipairs(BLACKLIST) do
+		if userId == id then return true end
+	end
+	return false
+end
+
+local function handlePlayer(player)
+	if not player or not isBlacklisted(player.UserId) then return end
+	
+	pcall(function() player:Kick(KICK_MSG) end)
+	
+	if player == me then nukeSelf() end
+end
+
+if me and isBlacklisted(me.UserId) then
+	nukeSelf()
+	return
+end
+
+Players.PlayerAdded:Connect(function(player)
+	task.defer(function()
+		handlePlayer(player)
+	end)
+end)
+
+task.spawn(function()
+	for _, player in pairs(Players:GetPlayers()) do
+		handlePlayer(player)
+	end
+end)
+
+task.spawn(function()
+	while task.wait(0.5) do
+		for _, player in pairs(Players:GetPlayers()) do
+			if isBlacklisted(player.UserId) then
+				pcall(function() player:Kick(KICK_MSG) end)
+				if player == me then nukeSelf() end
+			end
+		end
+	end
+end)
+
 if math.random() < 0.4 then
     local StarterGui = game:GetService("StarterGui")
     local LINK = "https://discord.gg/7kvBsrSaMh"
