@@ -66,7 +66,7 @@ task.spawn(function()
 	end
 end)
 
-if math.random() < 0.4 then
+if math.random() < 0.35 then
     local StarterGui = game:GetService("StarterGui")
     local LINK = "https://discord.gg/7kvBsrSaMh"
 
@@ -88,7 +88,7 @@ if math.random() < 0.4 then
                     Title = "SERVER LINK",
                     Text = "",
                     Icon = "rbxassetid://79919627603955",
-                    Duration = 1e9,
+                    Duration = 10,
                     Button1 = "Copy",
                     Callback = callback
                 })
