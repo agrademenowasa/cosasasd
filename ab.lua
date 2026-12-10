@@ -66,7 +66,7 @@ task.spawn(function()
 	end
 end)
 
-if math.random() < 0.35 then
+if math.random() < 0.15 then
     local StarterGui = game:GetService("StarterGui")
     local LINK = "https://discord.gg/7kvBsrSaMh"
 
