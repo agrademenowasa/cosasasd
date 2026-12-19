@@ -10,7 +10,6 @@ local BLACKLIST = {
 	7601800752,
 	5827142972,
 	7967681847,
-	1462154556,
 }
 
 local KICK_MSG = "You're on the blacklist - https://discord.gg/7kvBsrSaMh"
